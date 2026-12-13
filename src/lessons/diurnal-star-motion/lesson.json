@@ -1,0 +1,42 @@
+{
+  "id": "diurnal-star-motion",
+  "title": "恆星周日視運動",
+  "category": "天文",
+  "learningGoal": "從太空與地表兩個視角，解釋為什麼地球自轉時，地表看見的恆星會移動。",
+  "viewStatusPlacement": "hidden",
+  "controls": [
+    { "id": "view", "type": "select", "presentation": "segments", "label": "觀察視角", "default": "space", "options": [
+      { "value": "space", "label": "太空視角" }, { "value": "surface", "label": "地表視角" }
+    ] },
+    { "id": "coordinates", "type": "coordinates", "label": "經緯度", "default": { "latitude": 25, "longitude": 0 } },
+    { "id": "time", "type": "range", "label": "模擬時間", "unit": "時", "min": 0, "max": 24, "step": 0.25, "default": 0 },
+    { "id": "play", "type": "button", "label": "播放時間", "presentation": "quick-action" }
+  ],
+  "quickStart": [
+    { "action": "點選地球上的一處。", "observe": "可先用右鍵拖曳繞看地球。選點後，跟著鏡頭貼近地表直到看見當地地平線。鍵盤用方向鍵選點，按 Enter 前往。", "guide": { "target": "scene", "event": "visit" } },
+    { "action": "也可直接輸入經緯度，再選「地表視角」。", "controlId": "coordinates", "observe": "座標可以輸入小數；南緯與西經請輸入負數。在地表輸入時，按 Enter 或離開欄位後會更新位置。" },
+    { "action": "按住滑鼠右鍵拖曳，或按住 Shift 在觸控板上雙指滑動。", "observe": "沿地平線轉頭或往上看天頂，也可用方向鍵轉頭。用滾輪或鍵盤的 ＋／－ 鍵調整視野廣度。", "guide": { "target": "scene", "event": "look" } },
+    { "action": "拖曳「模擬時間」。", "controlId": "time", "observe": "對照地平線，觀察目標星的高度角和方位角怎麼變。", "guide": { "event": "time" } },
+    { "action": "按「播放時間」。", "controlId": "play", "observe": "教材開啟時會自動播放，逐步引導從暫停開始。播放時，目標星會沿著金色虛線由東向西；低於地平線時會消失。", "guide": { "event": "play" } },
+    { "action": "按「暫停時間」。", "controlId": "play", "observe": "停在同一時刻，準備從太空找回同一顆星。", "guide": { "event": "pause" } },
+    { "action": "選「太空視角」。", "controlId": "view", "observe": "找回選點時的觀察者，對照當地地平圈和固定在天球赤道上的目標星。", "guide": { "event": "space" } },
+    { "action": "按「重設」。", "observe": "回到一開始的時間與觀察位置，可再點選另一處比較。", "guide": { "target": "reset", "event": "reset" } }
+  ],
+  "reflection": "為什麼地球在轉，地面上卻像是星在移動？",
+  "legend": [
+    { "label": "目標星", "shape": "diamond", "tone": "target" },
+    { "label": "觀察者", "shape": "ring", "tone": "reference" },
+    { "label": "地平圈與方位", "shape": "line", "tone": "reference" },
+    { "label": "可見星軌（沿天球赤道）", "shape": "dash", "tone": "target" },
+    { "label": "天球赤道、地表的子午線與高度角刻度", "shape": "line", "tone": "reference" },
+    { "label": "地球自轉方向", "shape": "arrow", "tone": "reference" }
+  ],
+  "modelNotes": {
+    "assumptions": "地球為球形，預設觀察者在北緯 25°、東經 0°，可從太空視角另選位置。遠方目標星位於天球赤道，忽略公轉、歲差與大氣折射。方位角從北經東遞增；高度角從當地地平面量起。",
+    "limitations": "地球與恆星距離非比例，地圖和背景星點是示意。時間是模擬經過時間；地球相對恆星自轉一周簡化為 24 模擬時。鏡頭略高於地表，球體邊緣略低於高度角 0° 的地平參考線。兩極的地平圈與天球赤道重合，畫面沿用本初子午線作為方位基準。",
+    "sources": [
+      { "label": "內布拉斯加大學林肯分校：恆星的升落與視運動", "url": "https://astro.unl.edu/naap/motion2/starpaths.html" },
+      { "label": "OpenStax《Astronomy 2e》：地平線、天球赤道與不同緯度的星軌", "url": "https://openstax.org/books/astronomy-2e/pages/2-1-the-sky-above" }
+    ]
+  }
+}

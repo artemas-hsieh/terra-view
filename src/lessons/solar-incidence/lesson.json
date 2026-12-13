@@ -1,0 +1,29 @@
+{
+  "id": "solar-incidence",
+  "title": "太陽高度角與受光",
+  "category": "天文",
+  "learningGoal": "比較同一束陽光在直射和斜射時照亮的地面範圍，解釋單位面積受光強度如何改變。",
+  "controls": [
+    { "id": "altitude", "type": "range", "label": "太陽高度角", "unit": "°", "min": 15, "max": 90, "step": 1, "default": 90 },
+    { "id": "compare", "type": "switch", "label": "顯示直射比較線", "default": true }
+  ],
+  "quickStart": [
+    { "action": "把「太陽高度角」降到 45° 以下（含 45°）。", "controlId": "altitude", "observe": "金色受光段拉長，單位面積受光強度下降。", "guide": { "event": "lower-angle" } },
+    { "action": "切換「顯示直射比較線」。", "controlId": "compare", "observe": "對照虛線消失前的位置和金色受光段，哪一段比較長？", "guide": { "event": "compare" } },
+    { "action": "按「重設」。", "observe": "回到直射，受光面積是 1 倍，單位面積受光強度是 100%。", "guide": { "target": "reset", "event": "reset" } }
+  ],
+  "reflection": "同一束光的總能量沒有改變，為什麼 30° 時每單位地面面積只分到直射時一半的能量？",
+  "legend": [
+    { "label": "平行光束", "shape": "arrow", "tone": "target" },
+    { "label": "受光範圍", "shape": "band", "tone": "target" },
+    { "label": "直射比較線", "shape": "dash", "tone": "reference" }
+  ],
+  "modelNotes": {
+    "assumptions": "地面為水平面，光束平行、截面和截面上的光強固定。高度角 α 從地平面量起；受光面積為直射時的 1／sin α 倍，單位面積受光強度則為直射時的 sin α 倍。",
+    "limitations": "畫面是光束的側面剖面；當剖面外寬度固定，受光段長度和面積成正比。比例只描述幾何效果，未計入大氣、日照長度、坡向或地表溫度。",
+    "sources": [
+      { "label": "OpenStax《Astronomy 2e》：季節與日照角度", "url": "https://openstax.org/books/astronomy-2e/pages/4-2-the-seasons" },
+      { "label": "賓州州立大學：餘弦投影與受光強度", "url": "https://courses.ems.psu.edu/eme811/node/642" }
+    ]
+  }
+}

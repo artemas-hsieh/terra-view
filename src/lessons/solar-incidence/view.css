@@ -1,0 +1,14 @@
+.sun-diagram {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: var(--scene-top-inset) var(--scene-side-inset) var(--scene-bottom-inset) 0;
+  font-size: var(--type-science);
+  font-weight: var(--weight-heading);
+}
+.sun-diagram .sun-label { fill: var(--wash); font-size: var(--type-ui); font-weight: var(--weight-regular); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 555px) {
+  .sun-diagram { font-size: calc(var(--type-science) * 1.5); }
+  .sun-diagram .sun-label { font-size: calc(var(--type-ui) * 1.5); }
+}
